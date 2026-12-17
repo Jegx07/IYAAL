@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>IYAAL AI — Open-source Service Hosting</title>
+  <meta name="description" content="IYAAL hosts open-source services in managed containers, with a front-end demo for regions, sizes and deployment options.">
+  <meta name="theme-color" content="#141417">
+  <meta property="og:title" content="IYAAL AI — Open-source Service Hosting">
+  <meta property="og:description" content="Explore sample open-source service hosting, regions and deployment options.">
+  <meta property="og:type" content="website">
+  <!-- TODO: Set og:image after the production domain is known. -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicons/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600&family=Lato:wght@800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="nav-wrap" id="siteHeader">
+    <nav class="nav" aria-label="Primary navigation" data-compose-block="nav" data-compose-immediate="true">
+      <a href="#top" class="brand" id="navBrand">
+        <svg class="brand-mark" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+          <g transform="translate(15, 15)">
+            <g fill="#F4F3F8">
+              <g data-brand-piece data-dir="0,-1" data-tier="1"><polygon points="115,2 88,29 100,41 115,26 130,41 142,29"/></g>
+              <g data-brand-piece data-dir="1,0" data-tier="1"><polygon points="115,2 88,29 100,41 115,26 130,41 142,29" transform="rotate(90 115 115)"/></g>
+              <g data-brand-piece data-dir="0,1" data-tier="1"><polygon points="115,2 88,29 100,41 115,26 130,41 142,29" transform="rotate(180 115 115)"/></g>
+              <g data-brand-piece data-dir="-1,0" data-tier="1"><polygon points="115,2 88,29 100,41 115,26 130,41 142,29" transform="rotate(270 115 115)"/></g>
+            </g>
+            <g>
+              <g data-brand-piece data-dir="0.707,-0.707" data-tier="0">
+                <g>
+                  <polygon points="142,74 142,42 166,18 166,50" fill="#F4F3F8"/>
+                  <polygon points="118,98 118,66 142,42 142,74" fill="#8A5CF3"/>
+                  <polygon points="118,98 118,66 142,74" fill="#B9A0FA" opacity="0.65"/>
+                  <polygon points="156,88 188,88 212,64 180,64" fill="#F4F3F8"/>
+                  <polygon points="132,112 164,112 188,88 156,88" fill="#8A5CF3"/>
+                  <polygon points="132,112 156,88 164,112" fill="#B9A0FA" opacity="0.45"/>
+                </g>
+              </g>
+              <g data-brand-piece data-dir="0.707,0.707" data-tier="0">
+                <g transform="rotate(90 115 115)">
+                  <polygon points="142,74 142,42 166,18 166,50" fill="#F4F3F8"/>
+                  <polygon points="118,98 118,66 142,42 142,74" fill="#8A5CF3"/>
+                  <polygon points="118,98 118,66 142,74" fill="#B9A0FA" opacity="0.65"/>
+                  <polygon points="156,88 188,88 212,64 180,64" fill="#F4F3F8"/>
+                  <polygon points="132,112 164,112 188,88 156,88" fill="#8A5CF3"/>
+                  <polygon points="132,112 156,88 164,112" fill="#B9A0FA" opacity="0.45"/>
+                </g>
+              </g>
+              <g data-brand-piece data-dir="-0.707,0.707" data-tier="0">
+                <g transform="rotate(180 115 115)">
+                  <polygon points="142,74 142,42 166,18 166,50" fill="#F4F3F8"/>
+                  <polygon points="118,98 118,66 142,42 142,74" fill="#8A5CF3"/>
+                  <polygon points="118,98 118,66 142,74" fill="#B9A0FA" opacity="0.65"/>
+                  <polygon points="156,88 188,88 212,64 180,64" fill="#F4F3F8"/>
+                  <polygon points="132,112 164,112 188,88 156,88" fill="#8A5CF3"/>
+                  <polygon points="132,112 156,88 164,112" fill="#B9A0FA" opacity="0.45"/>
+                </g>
+              </g>
+              <g data-brand-piece data-dir="-0.707,-0.707" data-tier="0">
+                <g transform="rotate(270 115 115)">
+                  <polygon points="142,74 142,42 166,18 166,50" fill="#F4F3F8"/>
+                  <polygon points="118,98 118,66 142,42 142,74" fill="#8A5CF3"/>
+                  <polygon points="118,98 118,66 142,74" fill="#B9A0FA" opacity="0.65"/>
+                  <polygon points="156,88 188,88 212,64 180,64" fill="#F4F3F8"/>
+                  <polygon points="132,112 164,112 188,88 156,88" fill="#8A5CF3"/>
+                  <polygon points="132,112 156,88 164,112" fill="#B9A0FA" opacity="0.45"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span class="brand-name" data-compose="left" data-compose-order="0">IYAAL AI</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#start" aria-current="page" data-nav-link data-compose="up" data-compose-order="1">Start</a>
+        <a href="#services" data-nav-link data-compose="up" data-compose-order="2">Services</a>
+        <a href="#features" data-nav-link data-compose="up" data-compose-order="2">Features</a>
+        <a href="#resources" data-nav-link data-compose="up" data-compose-order="3">Resources</a>
+        <a href="#pricing" data-nav-link data-compose="up" data-compose-order="4">Pricing</a>
+        <a href="#help" data-nav-link data-compose="up" data-compose-order="5">Help</a>
+      </div>
+
+      <button type="button" class="login-btn" data-compose="right" data-compose-order="6" data-action="modal" data-mode="login">
+        <svg class="login-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21a8 8 0 0 0-16 0"/>
+          <circle cx="12" cy="8" r="4"/>
+        </svg>
+        <span>Log in</span>
+      </button>
+
+      <button
+        type="button"
+        class="burger-btn"
+        id="burgerBtn"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        aria-label="Open navigation menu"
+        data-compose="right"
+        data-compose-order="6"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile & Tablet Glass Dropdown Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+    <a href="#start" data-mobile-link>Start</a>
+    <a href="#services" data-mobile-link>Services</a>
+    <a href="#features" data-mobile-link>Features</a>
+    <a href="#resources" data-mobile-link>Resources</a>
+    <a href="#pricing" data-mobile-link>Pricing</a>
+    <a href="#help" data-mobile-link>Help</a>
+    <div class="mobile-menu-divider" role="separator"></div>
+    <button type="button" data-action="modal" data-mode="login">Log in</button>
+  </div>
+
+  <canvas id="core-canvas" class="core-canvas" aria-hidden="true"></canvas>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- Violet floor luminescence beneath the Mark -->
+      <div class="floor-glow" aria-hidden="true"></div>
+
+      <!-- Static SVG Mark fallback for reduced-motion or no-WebGL -->
+      <div class="hero-mark-fallback" aria-hidden="true">
+        <img src="assets/svg/iyaal-icon-dark-theme.svg" alt="" width="260" height="260" decoding="async">
+      </div>
+
+      <!-- Centered Hero Copy & CTAs -->
+      <div class="stage-content" data-compose-block="hero" data-compose-immediate="true">
+        <div class="badge" data-compose="draw" data-compose-order="0">
+          <span class="badge-chip">New</span>
+          <span class="badge-text">Open-source service hosting</span>
+          <svg class="badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4Z"/>
+          </svg>
+        </div>
+
+        <h1 class="headline" id="hero-title">
+          <span class="line-clip">
+            <span class="line-text" data-compose="up" data-compose-order="1">Host open-source services</span>
+          </span>
+          <span class="line-clip">
+            <span class="line-text" data-compose="up" data-compose-order="2">without managing the stack</span>
+          </span>
+        </h1>
+
+        <p class="subline" data-compose="up" data-compose-order="3">
+          Explore managed containers, sample regions, and predictable service options
+          in one hosting demo.
+        </p>
+
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary" data-compose="left" data-compose-order="4" data-action="modal" data-mode="start">
+            Browse Services
+          </button>
+          <button type="button" class="btn btn-glass" data-compose="right" data-compose-order="4" data-action="modal" data-mode="demo">
+            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 5.25c0-.95 1.04-1.53 1.85-1.03l10.6 6.75a1.2 1.2 0 0 1 0 2.06l-10.6 6.75A1.2 1.2 0 0 1 7 18.75V5.25Z"/>
+            </svg>
+            <span>Watch Demo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="landing-body">
+      <!-- Ecosystem Capability Strip -->
+      <section class="ecosystem-strip" id="start" aria-label="Open-source Service Hosting Capabilities" data-compose-block="ecosystem">
+        <div class="container">
+          <p class="ecosystem-label" data-compose="left" data-compose-order="0">Open-source services with managed infrastructure</p>
+          <div class="ecosystem-pills">
+            <span class="eco-pill" data-compose="left" data-compose-order="1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+              Managed Containers
+            </span>
+            <span class="eco-pill" data-compose="right" data-compose-order="2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg>
+              Databases
+            </span>
+            <span class="eco-pill" data-compose="left" data-compose-order="3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              Workflow Automation
+            </span>
+            <span class="eco-pill" data-compose="right" data-compose-order="4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8"/></svg>
+              Analytics
+            </span>
+            <span class="eco-pill" data-compose="left" data-compose-order="5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+              Git Hosting
+            </span>
+            <span class="eco-pill" data-compose="right" data-compose-order="6">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+              Private Vaults
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open-source Services Catalog -->
+      <section class="section" id="services" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>Service catalog</span>
+            </div>
+            <h2 class="section-title" id="services-heading" data-compose="draw" data-compose-axis="y" data-compose-order="0">
+              Open-source services, <span class="gradient-text">ready to explore</span>
+            </h2>
+            <p class="section-desc">
+              Browse sample hosted services. Pricing and availability below are placeholders for this front-end demo.
+            </p>
+          </div>
+
+          <div class="services-toolbar" aria-label="Service catalog controls">
+            <label class="services-search">
+              <span>Search services</span>
+              <input id="serviceSearch" type="search" placeholder="Search name or category" autocomplete="off">
+            </label>
+            <div class="services-filter" id="serviceFilters" role="group" aria-label="Filter by category"></div>
+          </div>
+
+          <div class="services-grid" id="servicesGrid" aria-live="polite"></div>
+          <p class="services-empty" id="servicesEmpty" hidden>No matching demo services.</p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace Preview -->
+      <section class="section section--compact" aria-labelledby="workspace-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>Hosting Demo</span>
+            </div>
+            <h2 class="section-title" id="workspace-heading" data-compose="draw" data-compose-axis="y" data-compose-order="0">
+              Build a service in <span class="gradient-text">one guided demo</span>
+            </h2>
+            <p class="section-desc">
+              Choose a service, region, and size in a sample deploy flow. No real account or deployment is created.
+            </p>
+          </div>
+
+          <div class="workspace-shell" data-compose-block="workspace">
+            <div class="workspace-topbar" data-compose="up" data-compose-order="1">
+              <div class="window-dots" aria-hidden="true">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+              </div>
+              <span class="ws-demo-label">Deploy Demo</span>
+            </div>
+
+            <div class="deploy-demo" data-compose="up" data-compose-order="2">
+              <form class="deploy-controls" id="deployForm">
+                <label>
+                  <span>Service</span>
+                  <select id="deployService" name="service"></select>
+                </label>
+                <label>
+                  <span>Region</span>
+                  <select id="deployRegion" name="region"></select>
+                </label>
+                <label>
+                  <span>Size</span>
+                  <select id="deploySize" name="size"></select>
+                </label>
+                <button type="submit" class="deploy-run" id="deployRun">Run Demo</button>
+              </form>
+              <div class="deploy-output" aria-live="polite">
+                <div class="deploy-output-head">
+                  <span>Sample deployment log</span>
+                  <span class="deploy-status" id="deployStatus">Idle</span>
+                </div>
+                <pre class="deploy-log" id="deployLog">Demo ready. No infrastructure will be created.</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- Features Bento Grid -->
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>Hosting Essentials</span>
+            </div>
+            <h2 class="section-title" id="features-heading" data-compose="draw" data-compose-axis="y" data-compose-order="0">
+              Hosting services without <span class="gradient-text">operating the stack</span>
+            </h2>
+            <p class="section-desc">
+              IYAAL provides container hosting for common open-source services with a straightforward deployment flow.
+            </p>
+          </div>
+
+          <div class="bento-grid" data-compose-block="features">
+            <!-- Card 1: Wide -->
+            <article class="bento-card bento-card--wide" data-compose="left" data-compose-order="1">
+              <div>
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg>
+                </div>
+                <h3 class="bento-title" style="margin-top: 18px;">Managed Containers</h3>
+                <p class="bento-desc">
+                  Run open-source services in managed containers with a configuration flow designed for routine deployments.
+                </p>
+              </div>
+              <div class="routing-visual" aria-label="Example routing tiers">
+                <div class="route-node">
+                  <div class="route-node-name">Instant Tier</div>
+                  <div class="route-node-meta">Triage, drafts &amp; summaries · &lt;180ms</div>
+                </div>
+                <div class="route-node">
+                  <div class="route-node-name">Reasoning Tier</div>
+                  <div class="route-node-meta">Architecture, code &amp; proofs · High precision</div>
+                </div>
+                <div class="route-node">
+                  <div class="route-node-name">Policy Override</div>
+                  <div class="route-node-meta">Pin models per Project or compliance rule</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="bento-card" data-compose="up" data-compose-order="2">
+              <div>
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M10.5 8.5 7.5 15.5M13.5 8.5l3 7"/></svg>
+                </div>
+                <h3 class="bento-title" style="margin-top: 18px;">Persistent Storage</h3>
+                <p class="bento-desc">
+                  Keep service data and configuration scoped to a hosted project in this sample hosting interface.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="bento-card" data-compose="right" data-compose-order="3">
+              <div>
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+                </div>
+                <h3 class="bento-title" style="margin-top: 18px;">Database Backups</h3>
+                <p class="bento-desc">
+                  Review sample backup options alongside database services in a clearly labeled demo.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 4: Wide -->
+            <article class="bento-card bento-card--wide" data-compose="right" data-compose-order="4">
+              <div>
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8"/></svg>
+                </div>
+                <h3 class="bento-title" style="margin-top: 18px;">Private Network Services</h3>
+                <p class="bento-desc">
+                  Explore service-to-service connectivity, scoped configuration, and network settings for hosted containers.
+                </p>
+              </div>
+              <div class="mcp-chips">
+                <span class="mcp-chip">GitHub</span>
+                <span class="mcp-chip">PostgreSQL</span>
+                <span class="mcp-chip">Linear</span>
+                <span class="mcp-chip">Slack</span>
+                <span class="mcp-chip">Notion</span>
+                <span class="mcp-chip">Playwright</span>
+                <span class="mcp-chip">Custom REST / GraphQL</span>
+              </div>
+            </article>
+
+            <!-- Card 5: Half -->
+            <article class="bento-card bento-card--half" data-compose="left" data-compose-order="5">
+              <div>
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h6l2 2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/></svg>
+                </div>
+                <h3 class="bento-title" style="margin-top: 18px;">Hosted Projects</h3>
+                <p class="bento-desc">
+                  Group services, regions, and demo configuration inside a persistent project view.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 6: Half -->
+            <article class="bento-card bento-card--half" data-compose="right" data-compose-order="6">
+              <div>
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+                </div>
+                <h3 class="bento-title" style="margin-top: 18px;">Deployment Status</h3>
+                <p class="bento-desc">
+                  Follow a sample deployment log from pending to running, without creating or charging for real infrastructure.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- Execution Pipeline -->
+      <section class="section section--compact" aria-labelledby="pipeline-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>How It Works</span>
+            </div>
+            <h2 class="section-title" id="pipeline-heading" data-compose="draw" data-compose-axis="y" data-compose-order="0">
+              From prompt to <span class="gradient-text">verified output</span> in three steps
+            </h2>
+          </div>
+
+          <div class="pipeline-grid" data-compose-block="pipeline" aria-label="Sample request flow">
+            <div class="pipeline-request" aria-hidden="true">
+              <span>Request</span>
+              <span>Gateway</span>
+              <span>Container</span>
+              <span>Database</span>
+              <span>Backup</span>
+            </div>
+            <div class="pipeline-step" data-compose="left" data-compose-order="1">
+              <span class="step-num">01 · Connect</span>
+              <h3 class="step-title">Choose a Service</h3>
+              <p class="step-desc">
+                Browse the catalog, filter by category, and review placeholder details for an open-source service.
+              </p>
+            </div>
+            <div class="pipeline-step" data-compose="up" data-compose-order="2">
+              <span class="step-num">02 · Adapt</span>
+              <h3 class="step-title">Configure the Container</h3>
+              <p class="step-desc">
+                Select a demo region and size, then review a clearly labeled sample configuration.
+              </p>
+            </div>
+            <div class="pipeline-step" data-compose="right" data-compose-order="3">
+              <span class="step-num">03 · Ship</span>
+              <h3 class="step-title">Review the Demo Log</h3>
+              <p class="step-desc">
+                Follow the short front-end deployment log and finish on a sample Running state. No real infrastructure is created.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- Resources Section -->
+      <section class="section" id="resources" aria-labelledby="resources-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>Hosting Guides</span>
+            </div>
+            <h2 class="section-title" id="resources-heading" data-compose="draw" data-compose-axis="y" data-compose-order="0">
+              Hosting <span class="gradient-text">guides &amp; reference notes</span>
+            </h2>
+            <p class="section-desc">
+              Sample configuration notes for open-source services and hosted containers.
+            </p>
+          </div>
+
+          <div class="resources-grid" data-compose-block="resources">
+            <article class="resource-card" data-compose="diag" data-compose-dir="sw" data-compose-order="1">
+              <div>
+                <div class="resource-type">Hosting Guide</div>
+                <h3 class="resource-title">Choosing a Service Size</h3>
+                <p class="resource-desc">
+                  Review placeholder CPU and memory options for a sample open-source container deployment.
+                </p>
+              </div>
+              <button type="button" class="resource-link" data-action="modal" data-mode="resources">
+                <span>Read Hosting Guide</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </article>
+
+            <article class="resource-card" data-compose="diag" data-compose-dir="se" data-compose-order="2">
+              <div>
+                <div class="resource-type">Service Reference</div>
+                <h3 class="resource-title">Open-source Container Notes</h3>
+                <p class="resource-desc">
+                  Compare sample configuration fields for databases, caches, automation, analytics and developer tools.
+                </p>
+              </div>
+              <button type="button" class="resource-link" data-action="modal" data-mode="resources">
+                <span>Browse Service Notes</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </article>
+
+            <article class="resource-card" data-compose="diag" data-compose-dir="ne" data-compose-order="3">
+              <div>
+                <div class="resource-type">Demo Playbook</div>
+                <h3 class="resource-title">Reviewing a Deploy Log</h3>
+                <p class="resource-desc">
+                  Understand each labeled demo step from request and gateway through container, database and backup.
+                </p>
+              </div>
+              <button type="button" class="resource-link" data-action="modal" data-mode="resources">
+                <span>View Demo Playbook</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- Pricing Section -->
+      <section class="section" id="pricing" aria-labelledby="pricing-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>Sample Pricing</span>
+            </div>
+            <h2 class="section-title" id="pricing-heading" data-compose="draw" data-compose-axis="y" data-compose-order="0">
+              Review <span class="gradient-text">hosting options</span>
+            </h2>
+            <p class="section-desc">
+              Compare clearly marked placeholder plans. This front-end demo does not process billing or create subscriptions.
+            </p>
+          </div>
+
+          <div class="cost-estimator" data-compose="up" data-compose-order="1">
+            <div>
+              <label for="costSize">Sample size</label>
+              <select id="costSize"></select>
+            </div>
+            <label for="costHours">
+              <span>Hours</span>
+              <input id="costHours" type="range" min="1" max="720" value="168">
+            </label>
+            <output class="cost-total" id="costTotal" for="costSize costHours">TODO: $0.00 / demo month</output>
+          </div>
+
+          <div class="pricing-grid" data-compose-block="pricing">
+            <!-- Starter -->
+            <article class="pricing-card" data-compose="up" data-compose-order="2">
+              <div>
+                <h3 class="plan-name">Starter</h3>
+                <p class="plan-tagline">For individuals exploring one open-source service demo.</p>
+                <div class="plan-price-row">
+                  <span class="plan-price" data-compose="count" data-compose-order="4" data-price-annual="$0" data-price-monthly="$0">$0</span>
+                  <span class="plan-period">/ forever</span>
+                </div>
+                <ul class="plan-features" data-compose="draw" data-compose-order="5">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>One sample service deployment</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Up to 3 persistent Projects</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Community configuration samples</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Live code &amp; artifact previews</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="plan-cta plan-cta--ghost" data-action="modal" data-mode="start">Explore Starter Demo</button>
+            </article>
+
+            <!-- Pro Team (Featured) -->
+            <article class="pricing-card pricing-card--featured" data-compose="up" data-compose-order="1">
+              <span class="plan-badge">Team Sample</span>
+              <div>
+                <h3 class="plan-name">Pro Team</h3>
+                <p class="plan-tagline">For teams exploring multiple hosted service demos.</p>
+                <div class="plan-price-row">
+                  <span class="plan-price" data-compose="count" data-compose-order="4" data-price-annual="$19" data-price-monthly="$24">$19</span>
+                  <span class="plan-period" data-period-annual="/ seat / mo · billed annually" data-period-monthly="/ seat / mo">/ seat / mo · billed annually</span>
+                </div>
+                <ul class="plan-features" data-compose="draw" data-compose-order="5">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Unlimited Projects &amp; Shared Knowledge</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Multiple sample deployments</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Shared project configuration</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Sample region and size settings</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="plan-cta plan-cta--primary" data-action="modal" data-mode="pro">Explore Team Demo</button>
+            </article>
+
+            <!-- Enterprise -->
+            <article class="pricing-card" data-compose="up" data-compose-order="2">
+              <div>
+                <h3 class="plan-name">Custom</h3>
+                <p class="plan-tagline">For organizations reviewing custom regions and service sizes.</p>
+                <div class="plan-price-row">
+                  <span class="plan-price">Custom</span>
+                  <span class="plan-period">/ organization</span>
+                </div>
+                <ul class="plan-features" data-compose="draw" data-compose-order="5">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Custom region options</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Custom service configuration</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Placeholder deployment review</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>TODO: owner-defined services</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="plan-cta plan-cta--ghost" data-action="modal" data-mode="help">Request Demo Review</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- Help & FAQ Section -->
+      <section class="section" id="help" aria-labelledby="help-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>Help &amp; Architecture Support</span>
+            </div>
+            <h2 class="section-title" id="help-heading" data-compose="draw" data-compose-axis="y" data-compose-order="0">
+              Questions &amp; <span class="gradient-text">technical answers</span>
+            </h2>
+            <p class="section-desc">
+              Common questions about this front-end open-source hosting demo.
+            </p>
+          </div>
+
+          <div class="help-grid" data-compose-block="help">
+            <div class="faq-list" data-compose="left" data-compose-order="1">
+              <div class="faq-item" data-open="true" data-compose="left" data-compose-order="2">
+                <button type="button" class="faq-trigger" aria-expanded="true">
+                  <span>What does the hosting demo include?</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">
+                  The demo shows a service catalog, search and category filters, placeholder regions and sizes, and a sample deployment log. It does not create infrastructure.
+                </div>
+              </div>
+
+              <div class="faq-item" data-open="false" data-compose="left" data-compose-order="3">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Which services are shown?</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">
+                  The catalog includes clearly labeled sample entries for PostgreSQL, Redis, n8n, Plausible, Gitea and Vaultwarden. Service data is placeholder data in js/data.js.
+                </div>
+              </div>
+
+              <div class="faq-item" data-open="false" data-compose="left" data-compose-order="4">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Does the demo submit or store data?</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">
+                  This front end does not submit or store real hosting configuration. Forms and logs are demo interactions only.
+                </div>
+              </div>
+
+              <div class="faq-item" data-open="false" data-compose="left" data-compose-order="5">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Are real regions, sizes and prices available?</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">
+                  No. Regions, sizes and prices are TODO placeholders in js/data.js until the owner replaces them.
+                </div>
+              </div>
+            </div>
+
+            <aside class="help-callout" data-compose="right" data-compose-order="2">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h3 class="help-callout-title">Need Hosting Configuration Help?</h3>
+              <p class="help-callout-desc">
+                Review placeholder regions, sizes and service configuration with this hosting demo. No real support request is submitted.
+              </p>
+              <button type="button" class="plan-cta plan-cta--primary" data-action="modal" data-mode="help">
+                Review Hosting Demo
+              </button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Conversion Banner -->
+      <section class="section section--compact" aria-labelledby="final-cta-heading">
+        <div class="container">
+          <div class="final-cta-card" data-compose-block="final-cta">
+            <h2 class="final-cta-title" id="final-cta-heading" data-compose="draw" data-compose-axis="y" data-compose-order="0">
+              Host open-source services <span class="gradient-text">from one catalog</span>
+            </h2>
+            <p class="final-cta-desc" data-compose="up" data-compose-order="1">
+              Browse a sample service catalog and explore a labeled deployment flow before any real hosting is available.
+            </p>
+            <div class="final-cta-actions" data-compose="right" data-compose-order="2">
+              <button type="button" class="btn-lg-primary" data-action="modal" data-mode="start">Explore Demo</button>
+              <button type="button" class="btn-lg-glass" data-action="modal" data-mode="demo">Watch Interactive Demo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Grounded Footer -->
+  <footer class="site-footer" data-compose-block="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div data-compose="left" data-compose-order="0">
+          <a href="#top" class="footer-brand">
+            <img class="footer-brand-mark" src="assets/svg/iyaal-icon-dark-theme.svg" alt="" aria-hidden="true">
+            <span class="brand-name">IYAAL AI</span>
+          </a>
+          <p class="footer-tagline">
+            Open-source service hosting in a responsive front-end demo.
+          </p>
+          <span class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Front-end demo</span>
+          </span>
+        </div>
+
+        <div data-compose="left" data-compose-order="1">
+          <h3 class="footer-col-title">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Service Catalog</a></li>
+            <li><a href="#features">Hosting Essentials</a></li>
+            <li><a href="#pricing">Sample Pricing</a></li>
+            <li><a href="#help">Hosting Questions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="#resources">Architecture Guides</a></li>
+            <li><a href="#resources">Service Reference</a></li>
+            <li><a href="#resources">Eval Playbooks</a></li>
+            <li><a href="#pricing">Team Pricing</a></li>
+          </ul>
+        </div>
+
+        <div data-compose="right" data-compose-order="3">
+          <h3 class="footer-col-title">Access</h3>
+          <ul class="footer-links">
+            <li><a href="#services">Browse Services</a></li>
+            <li><button type="button" data-action="modal" data-mode="demo">Watch Demo</button></li>
+            <li><button type="button" data-action="modal" data-mode="login">Log in</button></li>
+            <li><a href="#help">Architecture Help</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 IYAAL AI. All rights reserved.</span>
+        <span>Open-source hosting interface demo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Workspace / Demo Modal -->
+  <div class="modal-backdrop" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard" data-compose-block="modal">
+      <div class="modal-head" data-compose="draw" data-compose-order="0">
+        <span class="modal-eyebrow" id="modalEyebrow">
+          <img src="assets/svg/iyaal-icon-dark-theme.svg" alt="" aria-hidden="true">
+          <span>IYAAL Hosting Demo</span>
+        </span>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close dialog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="modalTitle" data-compose="left" data-compose-order="1">Start with IYAAL AI</h2>
+      <p class="modal-desc" id="modalDesc" data-compose="right" data-compose-order="1">
+        This is a front-end hosting demo. No account, deployment or billing action is created.
+      </p>
+
+      <!-- Interactive Demo Stepper (shown in demo mode) -->
+      <div class="demo-preview" id="demoPreview" data-compose="up" data-compose-order="2">
+        <div class="demo-steps" role="tablist" aria-label="Demo walkthrough steps">
+          <button type="button" class="demo-step-btn active" data-demo-step="0">1. Route</button>
+          <button type="button" class="demo-step-btn" data-demo-step="1">2. Orchestrate</button>
+          <button type="button" class="demo-step-btn" data-demo-step="2">3. Size</button>
+          <button type="button" class="demo-step-btn" data-demo-step="3">4. Artifact</button>
+        </div>
+        <p class="demo-step-text" id="demoStepText">
+          <strong>Hosting Demo:</strong> Sample a service, region and size; the interface only shows a front-end deployment log.
+        </p>
+      </div>
+
+      <form id="modalForm" data-compose="up" data-compose-order="3">
+        <input type="email" class="modal-input" id="modalEmail" placeholder="name@company.com" required autocomplete="email">
+        <button type="submit" class="modal-submit" id="modalSubmit">Continue</button>
+        <div class="modal-status" id="modalStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/scene.js"></script>
+  <script type="module" src="js/motion.js"></script>
+</body>
+</html>
