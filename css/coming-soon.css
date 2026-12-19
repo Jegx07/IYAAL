@@ -1,0 +1,737 @@
+/* COMING-SOON-OVERLAY:START */
+/* =========================================================================
+   IYAAL AI — Event-day "Coming Soon" Doomsday-style Overlay (Temporary)
+   Delete this file and its <link> tag (plus coming-soon.js) to remove.
+   Palette: obsidian #050505 / #0C0C10 / #14141B + electric violet only.
+   ========================================================================= */
+
+html.cs-active,
+body.cs-active {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  height: 100% !important;
+}
+
+html.cs-active .motion-view-label {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+#cs-overlay {
+  --cs-bg: #050505;
+  --cs-surface: #0C0C10;
+  --cs-surface-elevated: #14141B;
+  --cs-violet: #8B5CF6;
+  --cs-violet-bright: #A78BFA;
+  --cs-lavender: #C4B5FD;
+  --cs-deep: #7802F8;
+  --cs-deep-alt: #9102FF;
+  --cs-text: #F5F4FA;
+  --cs-text-white: #FFFFFF;
+  --cs-muted: #9CA3AF;
+  --cs-border: rgba(167, 139, 250, 0.16);
+  --cs-border-strong: rgba(196, 181, 253, 0.34);
+  --cs-font-display: 'Anta', var(--font-display, 'Manrope'), 'Inter', sans-serif;
+  --cs-font-wordmark: 'Lato', 'Manrope', sans-serif;
+  --cs-font-sans: var(--font-sans, 'Inter'), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cs-font-mono: var(--font-mono, 'JetBrains Mono'), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding:
+    max(clamp(18px, 3.8svh, 44px), env(safe-area-inset-top))
+    max(clamp(16px, 4vw, 48px), env(safe-area-inset-right))
+    max(clamp(18px, 3.6svh, 40px), env(safe-area-inset-bottom))
+    max(clamp(16px, 4vw, 48px), env(safe-area-inset-left));
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  font-family: var(--cs-font-sans);
+  overflow: hidden;
+  overflow-x: clip;
+  isolation: isolate;
+  cursor: default !important;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: none;
+  box-sizing: border-box;
+}
+
+#cs-overlay,
+#cs-overlay *,
+#cs-overlay *::before,
+#cs-overlay *::after {
+  box-sizing: border-box;
+  cursor: default !important;
+}
+
+#cs-overlay:focus {
+  outline: none;
+}
+
+/* -------------------------------------------------------------------------
+   Atmospheric Layers (violet floor glow, concentric ring, scanlines,
+   film grain, slow vignette pulse, single ~8s light sweep)
+   ------------------------------------------------------------------------- */
+.cs-fx-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+  z-index: 0;
+}
+
+.cs-floor-glow {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 58%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      58% 82% at 50% 100%,
+      rgba(139, 92, 246, 0.34) 0%,
+      rgba(120, 2, 248, 0.2) 34%,
+      rgba(145, 2, 255, 0.08) 60%,
+      rgba(5, 5, 5, 0) 100%
+    ),
+    radial-gradient(
+      36% 52% at 50% 88%,
+      rgba(196, 181, 253, 0.14) 0%,
+      rgba(139, 92, 246, 0.06) 52%,
+      rgba(5, 5, 5, 0) 100%
+    );
+}
+
+.cs-ring-backdrop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(760px, 92vmin);
+  height: min(760px, 92vmin);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 139, 250, 0.09);
+  box-shadow:
+    0 0 120px rgba(120, 2, 248, 0.12),
+    inset 0 0 90px rgba(139, 92, 246, 0.06);
+}
+
+.cs-ring-backdrop::before,
+.cs-ring-backdrop::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cs-ring-backdrop::before {
+  inset: 12%;
+  border: 1px solid rgba(196, 181, 253, 0.07);
+}
+
+.cs-ring-backdrop::after {
+  inset: -14%;
+  border: 1px solid rgba(139, 92, 246, 0.05);
+}
+
+.cs-sweep {
+  position: absolute;
+  inset: -20% -35%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    105deg,
+    rgba(5, 5, 5, 0) 36%,
+    rgba(139, 92, 246, 0.04) 45%,
+    rgba(196, 181, 253, 0.11) 50%,
+    rgba(145, 2, 255, 0.04) 55%,
+    rgba(5, 5, 5, 0) 64%
+  );
+  transform: translateX(-65%);
+  animation: cs-light-sweep 8.2s cubic-bezier(0.35, 0.02, 0.25, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.cs-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(245, 244, 250, 0) 0px,
+    rgba(245, 244, 250, 0) 2px,
+    rgba(5, 5, 5, 0.22) 3px,
+    rgba(5, 5, 5, 0.22) 4px
+  );
+  opacity: 0.42;
+}
+
+.cs-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='csn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23csn)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.cs-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    ellipse 74% 68% at 50% 50%,
+    rgba(5, 5, 5, 0) 34%,
+    rgba(5, 5, 5, 0.56) 76%,
+    rgba(5, 5, 5, 0.94) 100%
+  );
+  animation: cs-vignette-pulse 6.5s ease-in-out infinite;
+}
+
+/* -------------------------------------------------------------------------
+   Foreground Layout
+   ------------------------------------------------------------------------- */
+.cs-header,
+.cs-stage,
+.cs-footer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: min(1160px, 100%);
+  text-align: center;
+}
+
+.cs-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1svh, 10px);
+  flex-shrink: 0;
+}
+
+.cs-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.2vw, 12px);
+}
+
+.cs-brand-mark {
+  width: clamp(24px, 2.6vw, 32px);
+  height: clamp(24px, 2.6vw, 32px);
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.45));
+}
+
+.cs-brand-name {
+  font-family: var(--cs-font-wordmark);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 2vw, 1.48rem);
+  letter-spacing: 0.2em;
+  line-height: 1;
+  color: var(--cs-text-white);
+  text-transform: uppercase;
+}
+
+.cs-tagline {
+  margin: 0;
+  font-family: var(--cs-font-mono);
+  font-size: clamp(0.64rem, 0.95vw, 0.78rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cs-lavender);
+  opacity: 0.86;
+  max-width: 100%;
+}
+
+.cs-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.4svh, 26px);
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  padding: clamp(8px, 1.6svh, 20px) 0;
+}
+
+.cs-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.4svh, 14px);
+  max-width: min(980px, 100%);
+}
+
+.cs-headline {
+  margin: 0;
+  font-family: var(--cs-font-display);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 4.4vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--cs-text-white);
+  text-wrap: balance;
+  text-shadow: 0 0 38px rgba(139, 92, 246, 0.22);
+}
+
+.cs-desc {
+  margin: 0;
+  max-width: min(64ch, 100%);
+  font-size: clamp(0.84rem, 1.3vw, 1.04rem);
+  line-height: 1.55;
+  color: var(--cs-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* -------------------------------------------------------------------------
+   Status Indicator (strictly violet, never green)
+   ------------------------------------------------------------------------- */
+.cs-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(5px, 0.8svh, 7px) clamp(12px, 1.8vw, 16px);
+  border-radius: 999px;
+  background: rgba(20, 20, 27, 0.78);
+  border: 1px solid var(--cs-border);
+  box-shadow: 0 0 24px rgba(120, 2, 248, 0.16);
+  font-family: var(--cs-font-mono);
+  font-size: clamp(0.68rem, 0.95vw, 0.8rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cs-lavender);
+}
+
+.cs-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cs-violet-bright);
+  box-shadow: 0 0 10px var(--cs-violet), 0 0 18px var(--cs-deep-alt);
+  animation: cs-dot-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+#cs-overlay.cs-is-live .cs-status {
+  border-color: var(--cs-border-strong);
+  color: var(--cs-text-white);
+  box-shadow: 0 0 34px rgba(145, 2, 255, 0.34);
+}
+
+#cs-overlay.cs-is-live .cs-status-dot {
+  background: var(--cs-lavender);
+  box-shadow: 0 0 14px var(--cs-lavender), 0 0 26px var(--cs-deep-alt);
+}
+
+/* -------------------------------------------------------------------------
+   Doomsday Countdown Grid
+   ------------------------------------------------------------------------- */
+.cs-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 24px);
+  width: min(1040px, 100%);
+  padding: clamp(6px, 1svh, 10px) 0;
+}
+
+.cs-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(16px, 2.8svh, 34px) clamp(8px, 1.4vw, 20px) clamp(12px, 2.2svh, 24px);
+  border-radius: clamp(12px, 1.4vw, 18px);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 20, 27, 0.88) 0%,
+      rgba(12, 12, 16, 0.96) 100%
+    );
+  border: 1px solid var(--cs-border);
+  box-shadow:
+    inset 0 1px 0 rgba(196, 181, 253, 0.14),
+    inset 0 -24px 38px rgba(120, 2, 248, 0.06),
+    0 18px 46px rgba(5, 5, 5, 0.72),
+    0 0 28px rgba(120, 2, 248, 0.12);
+  overflow: visible;
+}
+
+.cs-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(196, 181, 253, 0.06) 0%,
+    rgba(5, 5, 5, 0) 48%,
+    rgba(5, 5, 5, 0.28) 50%,
+    rgba(5, 5, 5, 0) 52%
+  );
+}
+
+/* Subtle architectural colon separators between the 4 blocks on wider screens */
+@media (min-width: 601px) {
+  .cs-block:not(:last-child)::after {
+    content: ":";
+    position: absolute;
+    top: 44%;
+    right: calc(-1 * clamp(10px, 2vw, 24px) / 2);
+    transform: translate(50%, -50%);
+    font-family: var(--cs-font-display);
+    font-size: clamp(1.3rem, 3.2vw, 3rem);
+    line-height: 1;
+    color: rgba(167, 139, 250, 0.44);
+    pointer-events: none;
+    text-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+  }
+}
+
+.cs-value {
+  position: relative;
+  z-index: 2;
+  font-family: var(--cs-font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.1rem, 6.2vw, 5.9rem);
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  color: var(--cs-text-white);
+  text-shadow:
+    0 0 22px rgba(139, 92, 246, 0.48),
+    0 0 54px rgba(120, 2, 248, 0.28);
+  transition: opacity 0.14s ease;
+  will-change: transform, opacity;
+}
+
+.cs-label {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(8px, 1.4svh, 14px);
+  font-family: var(--cs-font-mono);
+  font-size: clamp(0.6rem, 0.85vw, 0.76rem);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+}
+
+/* Seconds block highlights with thin violet progress ring */
+.cs-block--seconds {
+  border-color: rgba(139, 92, 246, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(196, 181, 253, 0.22),
+    inset 0 -24px 40px rgba(145, 2, 255, 0.1),
+    0 18px 46px rgba(5, 5, 5, 0.76),
+    0 0 36px rgba(139, 92, 246, 0.22);
+}
+
+.cs-block--seconds .cs-value {
+  color: var(--cs-lavender);
+  text-shadow:
+    0 0 24px rgba(167, 139, 250, 0.65),
+    0 0 58px rgba(145, 2, 255, 0.36);
+}
+
+.cs-sec-ring {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+.cs-sec-track {
+  fill: none;
+  stroke: rgba(167, 139, 250, 0.14);
+  stroke-width: 1.5;
+}
+
+.cs-sec-progress {
+  fill: none;
+  stroke: var(--cs-violet-bright);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.85));
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle tick flicker / micro-glitch on value update */
+.cs-value.cs-tick {
+  animation: cs-tick-flicker 0.26s steps(2, end) 1;
+}
+
+#cs-overlay.cs-is-live .cs-block {
+  border-color: var(--cs-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(196, 181, 253, 0.26),
+    0 18px 46px rgba(5, 5, 5, 0.76),
+    0 0 42px rgba(145, 2, 255, 0.26);
+}
+
+#cs-overlay.cs-is-live .cs-value {
+  color: var(--cs-text-white);
+  text-shadow:
+    0 0 28px rgba(196, 181, 253, 0.7),
+    0 0 62px rgba(145, 2, 255, 0.4);
+}
+
+/* Accessible live-region message (screen readers updated once per minute) */
+.cs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -------------------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------------------- */
+.cs-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cs-footer-line {
+  margin: 0;
+  font-family: var(--cs-font-mono);
+  font-size: clamp(0.68rem, 0.95vw, 0.82rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+}
+
+.cs-footer-rule {
+  width: clamp(48px, 8vw, 96px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(139, 92, 246, 0) 0%,
+    rgba(167, 139, 250, 0.72) 50%,
+    rgba(139, 92, 246, 0) 100%
+  );
+}
+
+/* -------------------------------------------------------------------------
+   Keyframes
+   ------------------------------------------------------------------------- */
+@keyframes cs-light-sweep {
+  0% {
+    transform: translateX(-70%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.9;
+  }
+  48% {
+    transform: translateX(70%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(70%);
+    opacity: 0;
+  }
+}
+
+@keyframes cs-vignette-pulse {
+  0%, 100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cs-dot-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes cs-tick-flicker {
+  0% {
+    opacity: 0.72;
+    transform: translateX(-1.5px);
+    text-shadow:
+      -2px 0 rgba(196, 181, 253, 0.65),
+      2px 0 rgba(120, 2, 248, 0.85),
+      0 0 32px rgba(139, 92, 246, 0.65);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translateX(1px);
+    text-shadow:
+      1px 0 rgba(196, 181, 253, 0.4),
+      -1px 0 rgba(145, 2, 255, 0.6),
+      0 0 26px rgba(139, 92, 246, 0.52);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow:
+      0 0 22px rgba(139, 92, 246, 0.48),
+      0 0 54px rgba(120, 2, 248, 0.28);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Responsive Tuning (360px phone -> 1920px projector)
+   ------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .cs-countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 420px;
+  }
+
+  .cs-block {
+    padding: 18px 10px 14px;
+    border-radius: 12px;
+  }
+
+  .cs-value {
+    font-size: clamp(2.3rem, 11vw, 3.2rem);
+  }
+
+  .cs-label {
+    letter-spacing: 0.2em;
+  }
+
+  .cs-desc {
+    -webkit-line-clamp: 3;
+  }
+
+  .cs-tagline {
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (max-height: 540px) {
+  #cs-overlay {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .cs-stage {
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .cs-copy {
+    gap: 4px;
+  }
+
+  .cs-headline {
+    font-size: clamp(1.35rem, 3.4vw, 2.2rem);
+  }
+
+  .cs-desc {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .cs-countdown {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cs-block {
+    padding: 10px 8px 8px;
+  }
+
+  .cs-value {
+    font-size: clamp(1.6rem, 4.6vw, 2.8rem);
+  }
+
+  .cs-label {
+    margin-top: 4px;
+    font-size: 0.58rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .cs-header,
+  .cs-stage,
+  .cs-footer {
+    max-width: 1320px;
+  }
+
+  .cs-countdown {
+    max-width: 1240px;
+    gap: 28px;
+  }
+
+  .cs-value {
+    font-size: clamp(5.2rem, 6.2vw, 6.8rem);
+  }
+
+  .cs-headline {
+    font-size: clamp(3.2rem, 4vw, 4.2rem);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Reduced Motion Fallback
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .cs-sweep {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .cs-vignette,
+  .cs-status-dot,
+  .cs-value.cs-tick {
+    animation: none !important;
+  }
+
+  .cs-sec-progress,
+  .cs-value {
+    transition: none !important;
+  }
+}
+/* COMING-SOON-OVERLAY:END */
